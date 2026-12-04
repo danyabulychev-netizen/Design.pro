@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design.pro</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'index' %}">Главная</a>
+            {% if user.is_authenticated %}
+                <span>Привет, {{ user.username }}</span>
+            {% else %}
+                <a href="#">Вход</a>
+                <a href="#">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

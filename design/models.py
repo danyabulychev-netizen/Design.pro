@@ -26,6 +26,8 @@ class Application(models.Model):
     title = models.CharField("Название", max_length=200)
     description = models.TextField("Описание")
     category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name="Категория")
+    photo = models.ImageField("Фото помещения/план", upload_to='applications/')
+    design_image = models.ImageField("Готовый дизайн", upload_to='designs/', blank=True, null=True)
     comment = models.TextField("Комментарий администратора", blank=True, null=True)
     status = models.CharField("Статус", max_length=20, choices=STATUS_CHOICES, default='new')
     created_at = models.DateTimeField("Дата создания", auto_now_add=True)
