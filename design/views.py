@@ -1,5 +1,7 @@
-from django.views.generic import ListView
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView
 from .models import Application
+from .forms import RegistrationForm
 
 class IndexView(ListView):
     model = Application
@@ -13,3 +15,8 @@ class IndexView(ListView):
         context = super().get_context_data(**kwargs)
         context['in_progress_count'] = Application.objects.filter(status='in_progress').count()
         return context
+
+class RegisterView(CreateView):
+    form_class = RegistrationForm
+    template_name = 'design/register.html'
+    success_url = reverse_lazy('login')
