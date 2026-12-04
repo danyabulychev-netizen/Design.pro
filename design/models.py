@@ -7,3 +7,28 @@ class CustomUser(AbstractUser):
 
     def __str__(self):
         return f"{self.full_name} ({self.username})"
+
+
+class Category(models.Model):
+    name = models.CharField("Название категории", max_length=100)
+
+    def __str__(self):
+        return self.name
+
+class Application(models.Model):
+    STATUS_CHOICES = [
+        ('new', 'Новая'),
+        ('in_progress', 'Принято в работу'),
+        ('completed', 'Выполнено'),
+    ]
+
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, verbose_name="Пользователь")
+    title = models.CharField("Название", max_length=200)
+    description = models.TextField("Описание")
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name="Категория")
+    comment = models.TextField("Комментарий администратора", blank=True, null=True)
+    status = models.CharField("Статус", max_length=20, choices=STATUS_CHOICES, default='new')
+    created_at = models.DateTimeField("Дата создания", auto_now_add=True)
+
+    def __str__(self):
+        return self.title

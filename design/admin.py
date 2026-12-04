@@ -1,3 +1,7 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from .models import CustomUser, Category, Application
 
-# Register your models here.
+admin.site.register(CustomUser, UserAdmin)
+admin.site.register(Category)
+admin.site.register(Application)
