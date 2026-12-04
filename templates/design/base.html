@@ -1,19 +1,24 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Design.pro</title>
+    <link rel="stylesheet" href="{% static 'design/style.css' %}">
 </head>
 <body>
     <header>
         <nav>
             <a href="{% url 'index' %}">Главная</a>
             {% if user.is_authenticated %}
-                <span>Привет, {{ user.username }}</span>
+                <a href="{% url 'profile' %}">Личный кабинет ({{ user.username }})</a>
+                <form action="{% url 'logout' %}" method="post" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
             {% else %}
-                <a href="#">Вход</a>
-                <a href="#">Регистрация</a>
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
             {% endif %}
         </nav>
     </header>

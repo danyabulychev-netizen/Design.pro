@@ -5,12 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2f7bfc3b-80a8-4589-b626-0ae6f8bac1e8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/Design.pro.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/design/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/design/static/design/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/design/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/design/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/design/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/design/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/design/profile html.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/design/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/design/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/design/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,69 +21,82 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "danyabulychev-netizen"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/danyabulychev-netizen/Design.pro.git",
+    "accountId": "7d903f63-2604-493f-bb49-f5884e04b196"
+  }
+}]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.6277005721102436E-5" />
-      <entry key="MS500" value="0.6301011063495753" />
-      <entry key="S2" value="5.725274532993163" />
-      <entry key="S5" value="10.198297519111437" />
-      <entry key="S10" value="12.675085291401832" />
-      <entry key="S30" value="14.791982273092367" />
-      <entry key="S60" value="15.862843135024848" />
-      <entry key="M2" value="20.565902371882448" />
-      <entry key="M5" value="36.96341955423068" />
-      <entry key="M10" value="50.55715474581591" />
-      <entry key="M15" value="56.82551100158547" />
-      <entry key="M30" value="64.236222242731" />
-      <entry key="H1" value="68.43435956576116" />
-      <entry key="H2" value="70.66927556162302" />
-      <entry key="H4" value="71.82240667553683" />
-      <entry key="D1" value="72.8020135886395" />
-      <entry key="W1" value="72.97167379237408" />
+      <entry key="MS100" value="1.000592868595896" />
+      <entry key="MS500" value="1.2262516157207264" />
+      <entry key="S2" value="1.6896804609135303" />
+      <entry key="S5" value="1.8619045412051038" />
+      <entry key="S10" value="1.9283881414608353" />
+      <entry key="S30" value="1.9755357621606322" />
+      <entry key="S60" value="1.9876921393635936" />
+      <entry key="M2" value="1.9938270168211352" />
+      <entry key="M5" value="1.997531497806413" />
+      <entry key="M10" value="2.014426032284284" />
+      <entry key="M15" value="2.2938373690371" />
+      <entry key="M30" value="8.683198910525569" />
+      <entry key="H1" value="36.19341861595637" />
+      <entry key="H2" value="80.67571976398415" />
+      <entry key="H4" value="121.83117268432193" />
+      <entry key="D1" value="172.5003863349099" />
+      <entry key="W1" value="183.15894619416943" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000032274" />
-      <entry key="S10" value="1.0000017964746397" />
-      <entry key="S30" value="1.0121564573365431" />
-      <entry key="S60" value="1.1102563256078453" />
-      <entry key="M2" value="1.3320486795755184" />
-      <entry key="M5" value="1.6433994762356607" />
-      <entry key="M10" value="1.802121858719522" />
-      <entry key="M15" value="1.8632970052138496" />
-      <entry key="M30" value="1.929137775151699" />
-      <entry key="H1" value="1.9639179296764322" />
-      <entry key="H2" value="1.9817932214455514" />
-      <entry key="H4" value="1.9908547933201675" />
-      <entry key="D1" value="1.9984699582431251" />
-      <entry key="W1" value="1.999781279142025" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="4.51060831863203E-289" />
+      <entry key="S30" value="7.762335844048581E-97" />
+      <entry key="S60" value="9.722896116700259E-49" />
+      <entry key="M2" value="1.246540206661048E-24" />
+      <entry key="M5" value="4.0199219602759353E-10" />
+      <entry key="M10" value="2.8185217684736043E-5" />
+      <entry key="M15" value="0.0011653067047622703" />
+      <entry key="M30" value="0.048243890696974066" />
+      <entry key="H1" value="0.31057241196656854" />
+      <entry key="H2" value="0.788094158637028" />
+      <entry key="H4" value="1.2554501417640431" />
+      <entry key="D1" value="1.8506499152121854" />
+      <entry key="W1" value="1.9779480308984465" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3456624487412464E-4" />
-      <entry key="MS500" value="0.7828542315811482" />
-      <entry key="S2" value="6.347614342326452" />
-      <entry key="S5" value="11.024658068198168" />
-      <entry key="S10" value="13.583901842365457" />
-      <entry key="S30" value="15.772398930166995" />
-      <entry key="S60" value="16.95558203701929" />
-      <entry key="M2" value="21.885864885443848" />
-      <entry key="M5" value="38.597946344060496" />
-      <entry key="M10" value="52.353199863069335" />
-      <entry key="M15" value="58.68425274536882" />
-      <entry key="M30" value="66.1627840850579" />
-      <entry key="H1" value="70.39690493321432" />
-      <entry key="H2" value="72.65035996741737" />
-      <entry key="H4" value="73.81290124517064" />
-      <entry key="D1" value="74.80042268593832" />
-      <entry key="W1" value="74.97144635671373" />
+      <entry key="MS100" value="0.9664972167934965" />
+      <entry key="MS500" value="1.2168487631690292" />
+      <entry key="S2" value="1.6860395416672642" />
+      <entry key="S5" value="1.8602562813293564" />
+      <entry key="S10" value="1.9275269629306921" />
+      <entry key="S30" value="1.9752399436702504" />
+      <entry key="S60" value="1.9875431008485334" />
+      <entry key="M2" value="1.9937522126070888" />
+      <entry key="M5" value="1.9975015041102648" />
+      <entry key="M10" value="2.014436259727105" />
+      <entry key="M15" value="2.2949636811886474" />
+      <entry key="M30" value="8.731161065691882" />
+      <entry key="H1" value="36.50331273425701" />
+      <entry key="H2" value="81.4630461251639" />
+      <entry key="H4" value="123.0860414299725" />
+      <entry key="D1" value="174.3508988911519" />
+      <entry key="W1" value="185.13687338723884" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -100,15 +113,19 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
     "git-widget-placeholder": "master",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
@@ -358,11 +375,88 @@
       <option name="presentableId" value="Default" />
       <updated>1796399790626</updated>
       <workItem from="1796399791672" duration="89000" />
-      <workItem from="1796399919665" duration="2646000" />
+      <workItem from="1796399919665" duration="7835000" />
     </task>
+    <task id="LOCAL-00001" summary="Initial setup">
+      <option name="closed" value="true" />
+      <created>1796403967219</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796403967219</updated>
+    </task>
+    <task id="LOCAL-00002" summary="CustomUser + Unversioned files">
+      <option name="closed" value="true" />
+      <created>1796404436783</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796404436783</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Category and application models">
+      <option name="closed" value="true" />
+      <created>1796404842069</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796404842069</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Base and index template">
+      <option name="closed" value="true" />
+      <created>1796405504998</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796405504998</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Registration with validation">
+      <option name="closed" value="true" />
+      <created>1796406247958</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796406247958</updated>
+    </task>
+    <task id="LOCAL-00006" summary="User registration">
+      <option name="closed" value="true" />
+      <created>1796406678319</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796406678319</updated>
+    </task>
+    <task id="LOCAL-00007" summary="User registration">
+      <option name="closed" value="true" />
+      <created>1796409660685</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796409660685</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial setup" />
+    <MESSAGE value="CustomUser + Unversioned files" />
+    <MESSAGE value="Category and application models" />
+    <MESSAGE value="Base and index template" />
+    <MESSAGE value="Registration with validation" />
+    <MESSAGE value="User registration" />
+    <option name="LAST_COMMIT_MESSAGE" value="User registration" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/djangoproject/urls.py</url>
+          <line>16</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

@@ -1,25 +1,26 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design.pro</title>
-</head>
-<body>
-    <header>
-        <nav>
-            <a href="{% url 'index' %}">Главная</a>
-            {% if user.is_authenticated %}
-                <span>Привет, {{ user.username }}</span>
-            {% else %}
-                <a href="#">Вход</a>
-                <a href="#">Регистрация</a>
-            {% endif %}
-        </nav>
-    </header>
+{% extends 'design/base.html' %}
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-</body>
-</html>
+{% block content %}
+    <h1>Design.pro</h1>
+    <p>Заявок принято в работу: <strong>{{ in_progress_count }}</strong></p>
+
+    <h2>Выполненные работы</h2>
+    {% if completed_apps %}
+        <div>
+            {% for app in completed_apps %}
+                <article>
+                    <h3>{{ app.title }}</h3>
+                    <p>Категория: {{ app.category.name }}</p>
+                    <p>Дата: {{ app.created_at|date:"d.m.Y H:i" }}</p>
+                    {% if app.design_image %}
+                        <img src="{{ app.design_image.url }}" alt="{{ app.title }}" width="300">
+                    {% elif app.photo %}
+                        <img src="{{ app.photo.url }}" alt="{{ app.title }}" width="300">
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Пока нет выполненных работ.</p>
+    {% endif %}
+{% endblock %}
