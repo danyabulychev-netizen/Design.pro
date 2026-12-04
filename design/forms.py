@@ -2,7 +2,7 @@ import os
 import re
 from django import forms
 from django.core.exceptions import ValidationError
-from .models import CustomUser, Application
+from .models import CustomUser, Application, Category
 
 class RegistrationForm(forms.ModelForm):
     password = forms.CharField(label="Пароль", widget=forms.PasswordInput)
@@ -62,3 +62,43 @@ class ApplicationForm(forms.ModelForm):
             if photo.size > 2 * 1024 * 1024:
                 raise ValidationError("Размер файла не должен превышать 2 МБ.")
         return photo
+
+class ApplicationStatusForm(forms.ModelForm):
+    class Meta:
+        model = Application
+        fields = ['status', 'comment', 'design_image']
+        widgets = {
+            'status': forms.Select(attrs={'class': 'form-control'}),
+            'comment': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
+            'design_image': forms.FileInput(attrs={'class': 'form-control'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['status'].choices = [
+            ('in_progress', 'Принято в работу'),
+            ('completed', 'Выполнено'),
+        ]
+
+    def clean(self):
+        cleaned_data = super().clean()
+        status = cleaned_data.get('status')
+        comment = cleaned_data.get('comment')
+        design_image = cleaned_data.get('design_image')
+
+        if status == 'in_progress' and not comment:
+            self.add_error('comment', 'При переводе в работу необходимо указать комментарий.')
+
+        if status == 'completed' and not design_image:
+            self.add_error('design_image', 'Для статуса «Выполнено» необходимо прикрепить готовый дизайн.')
+
+        return cleaned_data
+
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ['name']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control'})
+        }

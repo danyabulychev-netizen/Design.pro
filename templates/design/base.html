@@ -20,6 +20,9 @@
                 <a href="{% url 'login' %}">Вход</a>
                 <a href="{% url 'register' %}">Регистрация</a>
             {% endif %}
+        {% if user.is_staff %}
+            <a href="{% url 'admin_applications' %}">Панель администратора</a>
+        {% endif %}
         </nav>
     </header>
 

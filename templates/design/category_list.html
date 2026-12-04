@@ -1,0 +1,12 @@
+<h2>Категории заявок</h2>
+<p><a href="{% url 'category_add' %}">Добавить категорию</a> | <a href="{% url 'admin_applications' %}">Назад к заявкам</a></p>
+
+<ul>
+    {% for category in categories %}
+        <li>
+            {{ category.name }} — <a href="{% url 'category_delete' category.pk %}">Удалить</a>
+        </li>
+    {% empty %}
+        <li>Категорий нет.</li>
+    {% endfor %}
+</ul>

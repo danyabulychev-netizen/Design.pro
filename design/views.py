@@ -1,9 +1,9 @@
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, DeleteView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.views import LoginView
-from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Application
-from .forms import RegistrationForm, ApplicationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from .models import Application, Category
+from .forms import RegistrationForm, ApplicationForm, ApplicationStatusForm, CategoryForm
 
 class IndexView(ListView):
     model = Application
@@ -62,3 +62,38 @@ class ApplicationDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_queryset(self):
         return Application.objects.filter(user=self.request.user, status='new')
+
+class AdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_staff
+
+class AdminApplicationListView(AdminRequiredMixin, ListView):
+    model = Application
+    template_name = 'design/admin_applications.html'
+    context_object_name = 'applications'
+    ordering = ['-created_at']
+
+class ApplicationStatusUpdateView(AdminRequiredMixin, UpdateView):
+    model = Application
+    form_class = ApplicationStatusForm
+    template_name = 'design/change_status.html'
+    success_url = reverse_lazy('admin_applications')
+
+    def get_queryset(self):
+        return Application.objects.filter(status='new')
+
+class CategoryListView(AdminRequiredMixin, ListView):
+    model = Category
+    template_name = 'design/category_list.html'
+    context_object_name = 'categories'
+
+class CategoryCreateView(AdminRequiredMixin, CreateView):
+    model = Category
+    form_class = CategoryForm
+    template_name = 'design/category_form.html'
+    success_url = reverse_lazy('category_list')
+
+class CategoryDeleteView(AdminRequiredMixin, DeleteView):
+    model = Category
+    template_name = 'design/category_confirm_delete.html'
+    success_url = reverse_lazy('category_list')

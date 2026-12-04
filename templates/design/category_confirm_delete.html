@@ -1,0 +1,7 @@
+<h2>Удаление категории</h2>
+<p>Вы уверены, что хотите удалить категорию «{{ object.name }}»? Все заявки в этой категории также будут удалены.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+    <a href="{% url 'category_list' %}">Отмена</a>
+</form>
