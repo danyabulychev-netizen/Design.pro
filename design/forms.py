@@ -1,7 +1,8 @@
+import os
 import re
 from django import forms
 from django.core.exceptions import ValidationError
-from .models import CustomUser
+from .models import CustomUser, Application
 
 class RegistrationForm(forms.ModelForm):
     password = forms.CharField(label="Пароль", widget=forms.PasswordInput)
@@ -45,3 +46,19 @@ class RegistrationForm(forms.ModelForm):
         if commit:
             user.save()
         return user
+
+class ApplicationForm(forms.ModelForm):
+    class Meta:
+        model = Application
+        fields = ['title', 'description', 'category', 'photo']
+
+    def clean_photo(self):
+        photo = self.cleaned_data.get('photo')
+        if photo:
+            ext = os.path.splitext(photo.name)[1].lower()
+            valid_extensions = ['.jpg', '.jpeg', '.png', '.bmp']
+            if ext not in valid_extensions:
+                raise ValidationError("Допустимые форматы изображения: jpg, jpeg, png, bmp.")
+            if photo.size > 2 * 1024 * 1024:
+                raise ValidationError("Размер файла не должен превышать 2 МБ.")
+        return photo
