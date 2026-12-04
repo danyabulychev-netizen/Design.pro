@@ -1,5 +1,7 @@
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView, CreateView, TemplateView
+from django.contrib.auth.views import LoginView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Application
 from .forms import RegistrationForm
 
@@ -20,3 +22,12 @@ class RegisterView(CreateView):
     form_class = RegistrationForm
     template_name = 'design/register.html'
     success_url = reverse_lazy('login')
+
+class CustomLoginView(LoginView):
+    template_name = 'design/login.html'
+
+    def get_success_url(self):
+        return reverse_lazy('profile')
+
+class ProfileView(LoginRequiredMixin, TemplateView):
+    template_name = 'design/profile.html'
