@@ -3,4 +3,40 @@
 {% block content %}
     <h2>Личный кабинет</h2>
     <p>Добро пожаловать, {{ user.full_name|default:user.username }}!</p>
+
+    <p><a href="{% url 'application_create' %}">+ Создать новую заявку</a></p>
+
+    <form method="get">
+        <label for="status">Фильтр по статусу:</label>
+        <select name="status" id="status" onchange="this.form.submit()">
+            <option value="" {% if not current_status %}selected{% endif %}>Все заявки</option>
+            <option value="new" {% if current_status == 'new' %}selected{% endif %}>Новая</option>
+            <option value="in_progress" {% if current_status == 'in_progress' %}selected{% endif %}>Принято в работу</option>
+            <option value="completed" {% if current_status == 'completed' %}selected{% endif %}>Выполнено</option>
+        </select>
+    </form>
+
+    <h3>Мои заявки</h3>
+    {% if applications %}
+        <div>
+            {% for app in applications %}
+                <article>
+                    <h4>{{ app.title }}</h4>
+                    <p>Статус: <strong>{{ app.get_status_display }}</strong></p>
+                    <p>Категория: {{ app.category.name }}</p>
+                    <p>Дата создания: {{ app.created_at|date:"d.m.Y H:i" }}</p>
+                    <p>Описание: {{ app.description }}</p>
+                    {% if app.photo %}
+                        <img src="{{ app.photo.url }}" alt="{{ app.title }}" width="250">
+                    {% endif %}
+                    {% if app.status == 'new' %}
+                        <p><a href="{% url 'application_delete' app.pk %}">Удалить заявку</a></p>
+                    {% endif %}
+                </article>
+                <hr>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Заявок пока нет.</p>
+    {% endif %}
 {% endblock %}
