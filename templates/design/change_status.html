@@ -1,3 +1,6 @@
+{% extends 'design/base.html' %}
+
+{% block content %}
 <h2>Смена статуса: {{ object.title }}</h2>
 <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
@@ -5,3 +8,4 @@
     <button type="submit">Сохранить</button>
     <a href="{% url 'admin_applications' %}">Отмена</a>
 </form>
+{% endblock %}

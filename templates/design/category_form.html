@@ -1,3 +1,6 @@
+{% extends 'design/base.html' %}
+
+{% block content %}
 <h2>Добавить категорию</h2>
 <form method="post">
     {% csrf_token %}
@@ -5,3 +8,4 @@
     <button type="submit">Создать</button>
     <a href="{% url 'category_list' %}">Отмена</a>
 </form>
+{% endblock %}

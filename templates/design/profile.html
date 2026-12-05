@@ -26,9 +26,21 @@
                     <p>Категория: {{ app.category.name }}</p>
                     <p>Дата создания: {{ app.created_at|date:"d.m.Y H:i" }}</p>
                     <p>Описание: {{ app.description }}</p>
+
+                    {% if app.comment %}
+                        <p><strong>Комментарий администратора:</strong> {{ app.comment }}</p>
+                    {% endif %}
+
                     {% if app.photo %}
+                        <p>Фото помещения/план:</p>
                         <img src="{{ app.photo.url }}" alt="{{ app.title }}" width="250">
                     {% endif %}
+
+                    {% if app.design_image %}
+                        <p><strong>Готовый дизайн:</strong></p>
+                        <img src="{{ app.design_image.url }}" alt="Готовый дизайн: {{ app.title }}" width="250">
+                    {% endif %}
+
                     {% if app.status == 'new' %}
                         <p><a href="{% url 'application_delete' app.pk %}">Удалить заявку</a></p>
                     {% endif %}
